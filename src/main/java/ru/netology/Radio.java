@@ -3,6 +3,18 @@ package ru.netology;
 public class Radio {
     private int currentStation;
     private int currentVolume;
+    private int stationCount = 10;
+
+    public Radio() {
+    }
+
+    public Radio(int stationCount) {
+        this.stationCount = stationCount;
+    }
+
+    public int getStationCount() {
+        return stationCount;
+    }
 
     public int getCurrentStation() {
         return currentStation;
@@ -16,14 +28,14 @@ public class Radio {
         if (currentStation < 0) {
             return;
         }
-        if (currentStation > 9) {
+        if (currentStation >= stationCount) {
             return;
         }
         this.currentStation = currentStation;
     }
 
     public void next() {
-        if (currentStation == 9) {
+        if (currentStation == stationCount - 1) {
             currentStation = 0;
         } else {
             currentStation = currentStation + 1;
@@ -32,7 +44,7 @@ public class Radio {
 
     public void prev() {
         if (currentStation == 0) {
-            currentStation = 9;
+            currentStation = stationCount - 1;
         } else {
             currentStation = currentStation - 1;
         }

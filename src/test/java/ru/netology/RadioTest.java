@@ -8,25 +8,48 @@ import org.junit.jupiter.params.provider.CsvSource;
 public class RadioTest {
 
     @Test
-    void shouldHaveDefaultStationAndVolume() {
+    void shouldHaveDefaultStationCount() {
         Radio radio = new Radio();
 
+        Assertions.assertEquals(10, radio.getStationCount());
         Assertions.assertEquals(0, radio.getCurrentStation());
         Assertions.assertEquals(0, radio.getCurrentVolume());
     }
 
     @ParameterizedTest
     @CsvSource({
-            "-1, 5",
-            "0, 0",
-            "1, 1",
-            "8, 8",
-            "9, 9",
-            "10, 5"
+            "1",
+            "5",
+            "30"
     })
-    void shouldSetCurrentStation(int station, int expected) {
-        Radio radio = new Radio();
-        radio.setCurrentStation(5);
+    void shouldSetStationCount(int stationCount) {
+        Radio radio = new Radio(stationCount);
+
+        Assertions.assertEquals(stationCount, radio.getStationCount());
+        Assertions.assertEquals(0, radio.getCurrentStation());
+        Assertions.assertEquals(0, radio.getCurrentVolume());
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+            "30, 5, -1, 5",
+            "30, 5, 0, 0",
+            "30, 5, 1, 1",
+            "30, 5, 28, 28",
+            "30, 5, 29, 29",
+            "30, 5, 30, 5",
+            "5, 2, 4, 4",
+            "5, 2, 5, 2",
+            "1, 0, 1, 0"
+    })
+    void shouldSetCurrentStation(
+            int stationCount,
+            int initialStation,
+            int station,
+            int expected
+    ) {
+        Radio radio = new Radio(stationCount);
+        radio.setCurrentStation(initialStation);
 
         radio.setCurrentStation(station);
 
@@ -35,13 +58,20 @@ public class RadioTest {
 
     @ParameterizedTest
     @CsvSource({
-            "0, 1",
-            "5, 6",
-            "8, 9",
-            "9, 0"
+            "10, 5, 6",
+            "10, 9, 0",
+            "30, 0, 1",
+            "30, 28, 29",
+            "30, 29, 0",
+            "5, 4, 0",
+            "1, 0, 0"
     })
-    void shouldSwitchToNextStation(int station, int expected) {
-        Radio radio = new Radio();
+    void shouldSwitchToNextStation(
+            int stationCount,
+            int station,
+            int expected
+    ) {
+        Radio radio = new Radio(stationCount);
         radio.setCurrentStation(station);
 
         radio.next();
@@ -51,13 +81,20 @@ public class RadioTest {
 
     @ParameterizedTest
     @CsvSource({
-            "0, 9",
-            "1, 0",
-            "5, 4",
-            "9, 8"
+            "10, 5, 4",
+            "10, 0, 9",
+            "30, 1, 0",
+            "30, 29, 28",
+            "30, 0, 29",
+            "5, 0, 4",
+            "1, 0, 0"
     })
-    void shouldSwitchToPreviousStation(int station, int expected) {
-        Radio radio = new Radio();
+    void shouldSwitchToPreviousStation(
+            int stationCount,
+            int station,
+            int expected
+    ) {
+        Radio radio = new Radio(stationCount);
         radio.setCurrentStation(station);
 
         radio.prev();
